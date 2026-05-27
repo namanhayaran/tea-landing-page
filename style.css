@@ -1,0 +1,844 @@
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  background: #f4f1e7;
+  color: #111;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ================= TOP STRIP ================= */
+
+.top-strip {
+  height: 35px;
+  background: #2b2760;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+  min-height: calc(100vh - 35px);
+  background: #0ea5da;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  width: calc(100% - 40px);
+  height: 74px;
+  background: #fffdf7;
+  border: 2px solid #232323;
+  border-radius: 18px;
+  margin: 16px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.nav-link {
+  position: relative;
+  color: #111;
+  font-size: 20px;
+  font-family: "Cormorant Garamond", serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 2px;
+  background: #ef8722;
+  transition: 0.4s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.small-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: "Inter", sans-serif;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Cormorant Garamond", serif;
+  text-align: center;
+  line-height: 0.8;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cart {
+  width: 32px;
+  height: 28px;
+  border: 2px solid #222;
+  border-radius: 6px;
+  position: relative;
+}
+
+.cart::before {
+  content: "";
+  width: 12px;
+  height: 8px;
+  border: 2px solid #222;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  position: absolute;
+  top: -10px;
+  left: 7px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 22px;
+  height: 22px;
+  background: #ffbf00;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ================= HERO CONTENT ================= */
+
+.hero-content {
+  position: absolute;
+  left: 48px;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.hero-content h1 {
+  font-family: "Cormorant Garamond", serif;
+  color: #fff8ea;
+  font-size: 95px;
+  line-height: 0.95;
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.hero-content p {
+  color: white;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 235px;
+  height: 60px;
+  background: #2d2862;
+  color: white;
+  border-radius: 40px;
+  font-size: 18px;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* ================= DECORATIONS ================= */
+
+.tea-box {
+  position: absolute;
+  width: 290px;
+  right: 42%;
+  bottom: 70px;
+  transform: rotate(-6deg);
+}
+
+.cup {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e0029 0%, #5e0019 70%);
+  right: 220px;
+  top: 340px;
+  border: 12px solid rgba(255, 255, 255, 0.7);
+}
+
+.cup::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 10px solid rgba(255, 255, 255, 0.7);
+  border-left: none;
+  border-radius: 50%;
+  right: -65px;
+  top: 60px;
+}
+
+.white-jar {
+  position: absolute;
+  width: 150px;
+  height: 190px;
+  background: white;
+  border-radius: 70px;
+  top: 120px;
+  left: 36%;
+}
+
+.rasberry {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: white;
+  border-radius: 50%;
+  right: 50px;
+  top: 210px;
+}
+
+.arrow {
+  position: fixed;
+  z-index: 5;
+  right: 30px;
+  bottom: 25px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2d2862;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 36px;
+}
+
+/* ================= QUOTE SECTION ================= */
+
+.quote-section {
+  min-height: 100vh;
+  background: #f4f1e7;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  padding-top: 120px;
+}
+
+.quote-section h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 88px;
+  line-height: 1.05;
+  font-weight: 300;
+  max-width: 1100px;
+}
+
+.quote-section span {
+  font-style: italic;
+}
+
+/* ================= BEST SELLERS ================= */
+
+.best-sellers {
+  background: #f4f1e7;
+  padding: 40px 50px 100px;
+}
+
+.best-title {
+  width: fit-content;
+  margin: 0 auto 70px;
+  background: #d5a9e8;
+  border: 2px solid #4c3d57;
+  border-radius: 10px;
+  padding: 10px 26px;
+  font-size: 54px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+}
+
+.products-wrapper {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+}
+
+.products-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  min-width: 390px;
+}
+
+.card-image {
+  height: 440px;
+  border-radius: 14px;
+  border: 2px solid #3b3b3b;
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.green {
+  background: #b7e28b;
+}
+
+.yellow {
+  background: #f2d17d;
+}
+
+.mint {
+  background: #a7d8b1;
+}
+
+.blue {
+  background: #b8d5ea;
+}
+
+.tag {
+  width: fit-content;
+  background: white;
+  border: 2px solid #3b3b3b;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.rating {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+}
+
+.card-image img {
+  width: 75%;
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+}
+
+.add-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  border: 2px solid #333;
+  background: white;
+  font-size: 34px;
+}
+
+.product-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  margin-top: 24px;
+  margin-bottom: 18px;
+}
+
+.product-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* ================= EXPLORE SECTION ================= */
+
+.explore-section {
+  background: #f4f1e7;
+  padding: 120px 20px 140px;
+  border-bottom: 2px solid #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.line {
+  width: 52px;
+  height: 2px;
+  background: #c9c4b6;
+  margin-bottom: 50px;
+}
+
+.explore-btn {
+  width: 300px;
+  height: 64px;
+  border-radius: 50px;
+  background: #2d2862;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= DISCOVER ================= */
+
+.discover-section {
+  background: #f4f1e7;
+  padding: 90px 20px 50px;
+}
+
+.discover-content,
+.vibe-content,
+.testimonial-content {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.discover-tag {
+  width: fit-content;
+  background: #ff842b;
+  border: 2px solid #3b3b3b;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 48px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+  margin-bottom: 50px;
+}
+
+.discover-section h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 82px;
+  line-height: 1.08;
+  font-weight: 300;
+  margin-bottom: 70px;
+}
+
+.search-box {
+  width: 520px;
+  height: 105px;
+  border: 2px solid #3b3b3b;
+  border-radius: 20px;
+}
+
+/* ================= VIBE ================= */
+
+.vibe-section {
+  background: #f4f1e7;
+  padding: 20px 20px 120px;
+}
+
+.vibe-section p {
+  margin-bottom: 40px;
+}
+
+.vibe-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vibe-wrapper button {
+  padding: 16px 28px;
+  border-radius: 18px;
+  border: 2px solid #3b3b3b;
+  background: #d8e5f8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+}
+
+/* ================= STORY SECTION ================= */
+
+.story-section {
+  min-height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.story-content h2 {
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 900;
+  margin-bottom: 120px;
+}
+
+.story-content p {
+  max-width: 760px;
+  margin: 0 auto 100px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.story-icons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 80px;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.leaf {
+  background: #b7db31;
+}
+
+.earth {
+  background: #8fb6ff;
+}
+
+.mountain {
+  background: #d8f2a3;
+}
+
+.story-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 42px;
+  background: white;
+  color: #111;
+  border-radius: 40px;
+}
+
+/* ================= TESTIMONIAL ================= */
+
+.testimonial-section {
+  background: #f4f1e7;
+  padding: 120px 20px;
+}
+
+.testimonial-section h2 {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 400;
+  margin-bottom: 70px;
+}
+
+.testimonial-section span {
+  font-style: italic;
+}
+
+.testimonial-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.testimonial-card {
+  width: 180px;
+  height: 430px;
+  border-radius: 10px;
+  border: 2px solid #2b2b2b;
+  padding: 18px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.peach {
+  background: #e9a884;
+}
+
+.green-card {
+  background: #9ed45b;
+}
+
+.yellow-card {
+  background: #f2c544;
+}
+
+.lime-card {
+  background: #a6d867;
+}
+
+.purple-card {
+  background: #c6b1d0;
+}
+
+.review {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  line-height: 1.15;
+  margin-top: 40px;
+}
+
+.small-review {
+  font-size: 19px;
+}
+
+.author {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+}
+
+.bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.mini-product {
+  width: 105px;
+  height: 55px;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.orange-product {
+  background: #ff7e2f;
+}
+
+.green-product {
+  background: #7ec84f;
+}
+
+.yellow-product {
+  background: #f1b91e;
+}
+
+.lime-product {
+  background: #88c83f;
+}
+
+.purple-product {
+  background: #c59ad9;
+}
+
+.mini-product p {
+  font-size: 8px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: white;
+}
+
+.shop-btn {
+  width: 54px;
+  height: 34px;
+  border-radius: 30px;
+  border: 2px solid #2b2b2b;
+  background: white;
+}
+
+/* ================= CAFE SECTION ================= */
+
+.cafe-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+}
+
+.cafe-left {
+  width: 50%;
+  min-height: 100vh;
+}
+
+.cafe-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cafe-right {
+  width: 50%;
+  background: #2d2862;
+  display: flex;
+  align-items: center;
+  padding-left: 70px;
+}
+
+.cafe-content h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 92px;
+  line-height: 1;
+  font-weight: 300;
+  color: white;
+  margin-bottom: 70px;
+}
+
+.cafe-btn {
+  width: 260px;
+  height: 62px;
+  border-radius: 50px;
+  background: white;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  .hero-content h1,
+  .quote-section h2,
+  .discover-section h2 {
+    font-size: 64px;
+  }
+
+  .nav-right {
+    display: none;
+  }
+
+  .story-content h2,
+  .cafe-content h2 {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    display: none;
+  }
+
+  .hero-content h1,
+  .quote-section h2,
+  .discover-section h2,
+  .testimonial-section h2 {
+    font-size: 42px;
+    line-height: 1.15;
+  }
+
+  .tea-box,
+  .cup,
+  .white-jar,
+  .rasberry {
+    display: none;
+  }
+
+  .product-card {
+    min-width: 300px;
+  }
+
+  .card-image {
+    height: 360px;
+  }
+
+  .discover-tag {
+    font-size: 32px;
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 420px;
+    height: 85px;
+  }
+
+  .vibe-wrapper button {
+    font-size: 22px;
+    padding: 12px 18px;
+  }
+
+  .story-content h2,
+  .cafe-content h2 {
+    font-size: 48px;
+  }
+
+  .story-content p {
+    font-size: 20px;
+  }
+
+  .testimonial-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .cafe-section {
+    flex-direction: column;
+  }
+
+  .cafe-left,
+  .cafe-right {
+    width: 100%;
+  }
+
+  .cafe-right {
+    padding: 70px 24px;
+  }
+}
